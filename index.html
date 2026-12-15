@@ -18,7 +18,7 @@
   :root{
     --board:#0a0a0a; --board-2:#181818; --board-3:#101010; --chalk:#eae6d9; --chalk-dim:#9db0af;
     --grid-line: rgba(234,230,217,0.055);
-    --yellow:#e8c468; --coral:#e2725b;
+    --yellow:#e8c468; --coral:#5cc27a;
     --coral-dim: rgba(226,114,91,0.22); --yellow-dim: rgba(232,196,104,0.22);
     --line: rgba(234,230,217,0.16);
     --sky:#7ec8e3; --sky-dim: rgba(126,200,227,0.22);
@@ -30,7 +30,7 @@
   html[data-theme="light"]{
     --board:#ffffff; --board-2:#f4f2ee; --board-3:#ffffff; --chalk:#20241f; --chalk-dim:#5c6b62;
     --grid-line: rgba(20,24,20,0.05);
-    --yellow:#c9962e; --coral:#e2725b;
+    --yellow:#c9962e; --coral:#5cc27a;
     --coral-dim: rgba(226,114,91,0.16); --yellow-dim: rgba(201,150,46,0.3);
     --line: rgba(20,24,20,0.14);
     --sky:#0e7ba6; --sky-dim: rgba(14,123,166,0.16);
@@ -1177,7 +1177,7 @@ function showReport(r, fromList){
   reportFromList=!!fromList;
   var n=r.exits.length;
   var d0=new Date(r.startTime), d1=new Date(r.endTime);
-  var h='<div class="rep-status '+(n?'warn':'ok')+'">'+(n? (n+(n===1?' salida detectada':' salidas detectadas')) : (r.trackingComplete===false?'0 salidas registradas':'Sin salidas detectadas'))+'</div>';
+  var h='<div class="rep-status '+(n?'warn':'ok')+'">'+(n? (n+(n===1?' salida detectada':' salidas detectadas')) : (r.trackingComplete===false?'Sin salidas detectadas':'Sin salidas detectadas'))+'</div>';
   h+='<div class="rep-grid">'
    +'<div class="rep-row"><span>Alumno</span><span>'+esc(r.name||'—')+'</span></div>'
    +'<div class="rep-row"><span>Fecha</span><span>'+d0.toLocaleDateString('es-AR')+'</span></div>'
@@ -1204,7 +1204,7 @@ function showReportList(){
     var n=r.exits.length, d=new Date(r.startTime);
     return '<button class="rep-list-item" data-i="'+i+'">'+esc(r.name||'Sin nombre')
       +'<small>'+d.toLocaleDateString('es-AR')+' · '+d.toLocaleTimeString('es-AR')+' · duración '+formatElapsed(r.totalMs)+' · '
-      +(n?('<span class="w">'+n+(n===1?' salida':' salidas')+'</span>'):(r.trackingComplete===false?'<span class="w">0 salidas registradas</span>':'<span class="g">sin salidas</span>'))+'</small></button>';
+      +(n?('<span class="w">'+n+(n===1?' salida':' salidas')+'</span>'):(r.trackingComplete===false?'<span class="w">sin salidas</span>':'<span class="g">sin salidas</span>'))+'</small></button>';
   }).join('') : '<div class="rep-note">Todavía no hay informes guardados.</div>';
   document.getElementById('reportTitle').textContent='Informes anteriores';
   document.getElementById('reportBody').innerHTML=h;
